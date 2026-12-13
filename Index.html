@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>HURA AI - Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:#f5f6fa;font-family:Arial,sans-serif;padding:22px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:45px}
+.logo{background:#dce5f2;color:#101722;padding:12px 16px;border-radius:12px;font-weight:bold;font-size:22px}
+.brand{font-size:21px;font-weight:bold;letter-spacing:3px}
+h1{font-size:39px;margin-bottom:10px}
+.sub{color:#9ba7b9;line-height:1.6}
+.card{background:#141a25;border:1px solid #30394a;border-radius:20px;padding:19px;margin-top:28px}
+.tabs{display:flex;gap:8px}
+button{cursor:pointer}
+.tab{padding:12px;border:1px solid #455168;border-radius:10px;background:#0b1019;color:white;flex:1}
+.tab.active{background:#dce5f2;color:#101722;font-weight:bold}
+label{display:block;margin:22px 0 9px;color:#c4cede}
+textarea,select{width:100%;background:#0b1019;color:white;border:1px solid #39465b;border-radius:11px;padding:14px;font-size:15px}
+textarea{height:125px;resize:vertical}
+select{margin-bottom:5px}
+input{max-width:100%;margin-top:12px}
+.upload{padding:18px;border:1px dashed #61718c;border-radius:12px;text-align:center;color:#9ba7b9}
+#preview{display:none;max-width:100%;max-height:180px;margin:15px auto;border-radius:10px}
+.generate{width:100%;padding:16px;margin-top:25px;background:#dce5f2;color:#101722;border:0;border-radius:12px;font-size:17px;font-weight:bold}
+.note{font-size:12px;color:#9ba7b9;line-height:1.6;margin-top:18px}
+footer{text-align:center;color:#687386;margin-top:35px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">H</div>
+<div class="brand">HURA AI</div>
+</header>
+
+<h1>Create with AI.</h1>
+<p class="sub">Your personal cinematic video creation studio.</p>
+
+<div class="card">
+<div class="tabs">
+<button class="tab active" id="textTab" onclick="setMode('text')">Text to Video</button>
+<button class="tab" id="imageTab" onclick="setMode('image')">Image to Video</button>
+</div>
+
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="A cinematic scene of a beautiful mountain valley at sunrise, realistic lighting, slow camera movement..."></textarea>
+
+<div id="imageArea" hidden>
+<label>Upload your image</label>
+<div class="upload">
+<input type="file" id="imageFile" accept="image/*">
+<img id="preview" alt="Image preview">
+</div>
+</div>
+
+<label>Video duration</label>
+<select id="duration">
+<option>15 seconds</option>
+<option>30 seconds</option>
+<option selected>60 seconds</option>
+</select>
+
+<label>Video quality</label>
+<select id="quality">
+<option>720p</option>
+<option selected>1080p</option>
+</select>
+
+<button class="generate" onclick="generateVideo()">Generate Video</button>
+<p class="note" id="message">HURA AI Starter Version. AI generation engine will be connected in the next development phase.</p>
+</div>
+
+<footer>HURA AI © 2026 · Your Creative Studio</footer>
+
+<script>
+let mode="text";
+
+function setMode(value){
+mode=value;
+document.getElementById("textTab").classList.toggle("active",value==="text");
+document.getElementById("imageTab").classList.toggle("active",value==="image");
+document.getElementById("imageArea").hidden=value!=="image";
+}
+
+document.getElementById("imageFile").addEventListener("change",function(){
+if(this.files[0]){
+let preview=document.getElementById("preview");
+preview.src=URL.createObjectURL(this.files[0]);
+preview.style.display="block";
+}
+});
+
+function generateVideo(){
+let prompt=document.getElementById("prompt").value.trim();
+let message=document.getElementById("message");
+if(!prompt){
+message.textContent="Please describe your video first.";
+return;
+}
+message.textContent="Your request is ready. The AI video engine is not connected yet. We will connect it next.";
+}
+</script>
+</body>
+</html>
